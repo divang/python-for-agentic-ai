@@ -39,7 +39,7 @@ client = OpenAI(
 
 # Pull the model name from `.env` so switching between local Ollama and cloud
 # models (e.g., OpenAI) requires zero code changes.
-model = os.getenv("MODEL_NAME", "qwen2.5-coder:32b")
+model = os.getenv("MODEL_NAME", "qwen2.5-coder:1.5b")
 
 # ------------------------------------------------------------------------------
 # 3. Send a Stateless Chat Completion Request

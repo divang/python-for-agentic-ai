@@ -4,7 +4,7 @@ Hands-on Python, Pandas & Streamlit tutorial for beginners building their first 
 
 ## Quick Start (3 commands)
 
-**Before you start:** install [Python](https://www.python.org/downloads/) (3.10+), [Ollama](https://ollama.com/download), and [Git](https://git-scm.com/downloads). Then download the AI model once with `ollama pull qwen2.5-coder:32b` (about 19 GB). Keep the Ollama app running.
+**Before you start:** install [Python](https://www.python.org/downloads/) (3.10+), [Ollama](https://ollama.com/download), and [Git](https://git-scm.com/downloads). Open the Ollama app and keep it running.
 
 ```bash
 git clone https://github.com/divang/python-for-agentic-ai.git && cd python-for-agentic-ai
@@ -15,11 +15,11 @@ bash run.sh
 You should see a reply like:
 
 ```text
-Model: qwen2.5-coder:32b
+Model: qwen2.5-coder:1.5b
 Reply: Hello, I am ready to teach Python and Pandas.
 ```
 
-That's it! Your Python code just talked to an AI model running on your own computer. No API key is needed.
+That's it! Your Python code just talked to an AI model running on your own computer. No `.env` file or API key is needed for the default local setup.
 
 > **Windows:** run the commands in **Git Bash** (installed with Git).
 
@@ -27,7 +27,7 @@ That's it! Your Python code just talked to an AI model running on your own compu
 
 You don't need this to get started. Come back when you're curious.
 
-- **`setup.sh`** finds Python on your computer, creates a private Python environment in `.venv/` so this project's libraries don't mix with other projects, and installs the libraries from `requirements.txt`.
+- **`setup.sh`** finds Python, creates the project's `.venv/` if needed, and installs the libraries from `requirements.txt` only if they aren't already satisfied. It also downloads a small starter AI model (`qwen2.5-coder:1.5b`, about 1 GB) and, based on your computer's RAM, suggests a bigger model you can try for better answers.
 - **`run.sh`** runs [the POC script](./csv-ops-assistant/test_local_llm.py) with that environment. The script sends a short prompt to your local Ollama model and prints the reply.
 
 To run Python files yourself, activate the environment first:
@@ -39,10 +39,22 @@ python csv-ops-assistant/test_local_llm.py
 
 ### Troubleshooting
 - **`Ollama is not running`**: open the Ollama app, or run `ollama serve` in another terminal.
-- **`model not found`**: run `ollama pull qwen2.5-coder:32b`, or check the exact name with `ollama list`.
-- **Computer is slow or runs out of memory**: the 32B model needs roughly 24 GB+ of RAM. Use a smaller one: run `ollama pull qwen2.5-coder:7b`, then create a `.env` file containing `MODEL_NAME=qwen2.5-coder:7b`.
+- **`model not found`**: run `bash setup.sh` again, or check that `MODEL_NAME` in `.env` exactly matches a name from `ollama list`.
+- **Computer is slow after switching to a bigger model**: remove the `MODEL_NAME` line from `.env` to go back to the starter model.
 - **`No module named ...`**: run `bash setup.sh` again, and use `bash run.sh` or activate `.venv` before running Python.
 - **VS Code shows "Import could not be resolved"**: press `Cmd+Shift+P` (Windows: `Ctrl+Shift+P`), choose **Python: Select Interpreter**, then pick `.venv`.
+
+### Configure Local Ollama (Optional)
+
+The POC uses these defaults. If you want to set them explicitly or choose another downloaded model, add or update these entries in your local `.env` before running `bash run.sh`:
+
+```dotenv
+OPENAI_BASE_URL=http://localhost:11434/v1
+OPENAI_API_KEY=ollama
+MODEL_NAME=qwen2.5-coder:1.5b
+```
+
+`ollama` is a placeholder for the Python client, not a secret.
 
 ### Use a Cloud Model Instead (Optional)
 Copy the template with `cp .env.example .env`, put your real API key in `.env`, then run `bash run.sh`. Without a `.env` file, the POC uses local Ollama.
