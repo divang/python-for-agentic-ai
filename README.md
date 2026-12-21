@@ -2,20 +2,57 @@
 
 Hands-on Python, Pandas & Streamlit tutorial for beginners building their first Agentic AI project.
 
-## Learning Order
-1. `python-basics/` — Variables, data types, operators, strings
-2. `data-structures/` — Lists, tuples, sets, dictionaries
-3. `control-flow-functions/` — Conditionals, loops, functions, modules
-4. `pandas-basics/` — Series, DataFrames, CSV filtering
-5. `csv-ops-assistant/` — Mini Project: Streamlit + Pandas + LLM CSV Assistant
+## Quick Start (3 commands)
 
-## Quick Setup
+**Before you start:** install [Python](https://www.python.org/downloads/) (3.10+), [Ollama](https://ollama.com/download), and [Git](https://git-scm.com/downloads). Then download the AI model once with `ollama pull qwen2.5-coder:32b` (about 19 GB). Keep the Ollama app running.
+
 ```bash
-python -m venv .venv
-source .venv/bin/activate   # Windows: .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-cp .env.example .env
+git clone https://github.com/divang/python-for-agentic-ai.git && cd python-for-agentic-ai
+bash setup.sh
+bash run.sh
 ```
+
+You should see a reply like:
+
+```text
+Model: qwen2.5-coder:32b
+Reply: Hello, I am ready to teach Python and Pandas.
+```
+
+That's it! Your Python code just talked to an AI model running on your own computer. No API key is needed.
+
+> **Windows:** run the commands in **Git Bash** (installed with Git).
+
+## What Do These Commands Do? (Optional Reading)
+
+You don't need this to get started. Come back when you're curious.
+
+- **`setup.sh`** finds Python on your computer, creates a private Python environment in `.venv/` so this project's libraries don't mix with other projects, and installs the libraries from `requirements.txt`.
+- **`run.sh`** runs [the POC script](./csv-ops-assistant/test_local_llm.py) with that environment. The script sends a short prompt to your local Ollama model and prints the reply.
+
+To run Python files yourself, activate the environment first:
+
+```bash
+source .venv/bin/activate        # Windows (Git Bash): source .venv/Scripts/activate
+python csv-ops-assistant/test_local_llm.py
+```
+
+### Troubleshooting
+- **`Ollama is not running`**: open the Ollama app, or run `ollama serve` in another terminal.
+- **`model not found`**: run `ollama pull qwen2.5-coder:32b`, or check the exact name with `ollama list`.
+- **Computer is slow or runs out of memory**: the 32B model needs roughly 24 GB+ of RAM. Use a smaller one: run `ollama pull qwen2.5-coder:7b`, then create a `.env` file containing `MODEL_NAME=qwen2.5-coder:7b`.
+- **`No module named ...`**: run `bash setup.sh` again, and use `bash run.sh` or activate `.venv` before running Python.
+- **VS Code shows "Import could not be resolved"**: press `Cmd+Shift+P` (Windows: `Ctrl+Shift+P`), choose **Python: Select Interpreter**, then pick `.venv`.
+
+### Use a Cloud Model Instead (Optional)
+Copy the template with `cp .env.example .env`, put your real API key in `.env`, then run `bash run.sh`. Without a `.env` file, the POC uses local Ollama.
+
+## Learning Order
+1. `python-basics/` - Variables, data types, operators, strings
+2. `data-structures/` - Lists, tuples, sets, dictionaries
+3. `control-flow-functions/` - Conditionals, loops, functions, modules
+4. `pandas-basics/` - Series, DataFrames, CSV filtering
+5. `csv-ops-assistant/` - Mini Project: Streamlit + Pandas + LLM CSV Assistant
 
 ## Security Setup (Do This Before Your First Commit)
 
@@ -65,7 +102,7 @@ EOF
 ```
 
 ### 4. Turn on GitHub protection
-On GitHub, open **Settings → Advanced Security** (named **Code security** on some accounts) and enable:
+On GitHub, open **Settings > Advanced Security** (named **Code security** on some accounts) and enable:
 - **Secret Protection / Secret scanning**: alerts you when a secret is found in the repo.
 - **Push protection**: blocks a push that contains a known secret type.
 - **Dependabot alerts**: warns you about vulnerable packages in `requirements.txt`.

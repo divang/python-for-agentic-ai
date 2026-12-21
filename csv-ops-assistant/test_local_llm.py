@@ -1,4 +1,4 @@
-# Standard Library (built into Python — no `pip install` needed)
+# Standard Library (built into Python - no `pip install` needed)
 # Capability: Gives Python access to operating-system-level features such as reading
 # environment variables (`os.getenv`), inspecting paths, and handling system-level
 # configuration without external dependencies.
@@ -49,7 +49,7 @@ model = os.getenv("MODEL_NAME", "qwen2.5-coder:32b")
 # with a JSON body containing the model name, messages array, and parameters.
 #
 # Important mental model: LLMs are STATELESS. The model remembers nothing
-# between calls—it only sees the exact `messages` list you send right now.
+# between calls - it only sees the exact `messages` list you send right now.
 resp = client.chat.completions.create(
     model=model,
     messages=[
