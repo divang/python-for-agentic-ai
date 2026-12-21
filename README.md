@@ -60,11 +60,27 @@ MODEL_NAME=qwen2.5-coder:1.5b
 Copy the template with `cp .env.example .env`, put your real API key in `.env`, then run `bash run.sh`. Without a `.env` file, the POC uses local Ollama.
 
 ## Learning Order
-1. `python-basics/` - Variables, data types, operators, strings
-2. `data-structures/` - Lists, tuples, sets, dictionaries
-3. `control-flow-functions/` - Conditionals, loops, functions, modules
-4. `pandas-basics/` - Series, DataFrames, CSV filtering
-5. `csv-ops-assistant/` - Mini Project: Streamlit + Pandas + LLM CSV Assistant
+1. [Python basics](#python-basics) - Variables, operators, strings, collections, conditionals, loops, and functions
+2. `pandas-basics/` - Series, DataFrames, CSV filtering
+3. `csv-ops-assistant/` - Mini Project: Streamlit + Pandas + LLM CSV Assistant
+
+### Python Basics
+
+These lessons use a sample spice shop inspired by [Sukhdevi Alchemy Masala](https://sukhdevialchemy.com/). Product details, prices, stock counts, and order rules are fictional examples, not current shop data.
+
+From the project folder, run the first lesson with Python. You do not need to run `setup.sh` or start Ollama for these lessons.
+
+```bash
+python3 python-basics/01_variables_and_data_types.py
+```
+
+On Windows, use `py` instead of `python3` if needed. Run the other lessons the same way, substituting the file name. Each script prints several examples. Try changing one value and predicting what will print before you run it again.
+
+| Section | Lessons in order |
+| --- | --- |
+| Intro to Python | [01 Variables and data types](./python-basics/01_variables_and_data_types.py), [02 Operators](./python-basics/02_operators.py), [03 Strings](./python-basics/03_strings.py) |
+| Basic data structures | [04 Lists](./python-basics/04_lists.py), [05 Tuples](./python-basics/05_tuples.py), [06 Sets](./python-basics/06_sets.py), [07 Dictionaries](./python-basics/07_dictionaries.py) |
+| Conditionals, loops, and functions | [08 If-else statements](./python-basics/08_if_else.py), [09 Loops](./python-basics/09_loops.py), [10 Functions](./python-basics/10_functions.py) |
 
 ## Security Setup (Do This Before Your First Commit)
 
