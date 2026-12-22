@@ -61,8 +61,9 @@ Copy the template with `cp .env.example .env`, put your real API key in `.env`, 
 
 ## Learning Order
 1. [Python basics](#python-basics) - Variables, operators, strings, collections, conditionals, loops, and functions
-2. `pandas-basics/` - Series, DataFrames, CSV filtering
-3. `csv-ops-assistant/` - Mini Project: Streamlit + Pandas + LLM CSV Assistant
+2. [Pandas basics](#pandas-basics) - Modules and packages, introduction to Pandas, Series, DataFrames, and filtering
+3. [Business insights](./business-insights/README.md) - Explore a year of shop data, try local AI prompts in the dashboard, and check model findings with Pandas
+4. `csv-ops-assistant/` - Mini Project: Streamlit + Pandas + LLM CSV Assistant
 
 ### Python Basics
 
@@ -81,6 +82,30 @@ On Windows, use `py` instead of `python3` if needed. Run the other lessons the s
 | Intro to Python | [01 Variables and data types](./python-basics/01_variables_and_data_types.py), [02 Operators](./python-basics/02_operators.py), [03 Strings](./python-basics/03_strings.py) |
 | Basic data structures | [04 Lists](./python-basics/04_lists.py), [05 Tuples](./python-basics/05_tuples.py), [06 Sets](./python-basics/06_sets.py), [07 Dictionaries](./python-basics/07_dictionaries.py) |
 | Conditionals, loops, and functions | [08 If-else statements](./python-basics/08_if_else.py), [09 Loops](./python-basics/09_loops.py), [10 Functions](./python-basics/10_functions.py) |
+
+### Pandas Basics
+
+These lessons analyze a year of [sample masala shop orders](./pandas-basics/data/masala_business/case02_orders.csv): which orders were cancelled, which cities buy the most, which orders are bulk or discounted. All order data is fictional.
+
+Pandas is an installed package, so run `bash setup.sh` once first (from the Quick Start). Then activate the project environment and run a lesson:
+
+```bash
+source .venv/bin/activate        # Windows Git Bash: source .venv/Scripts/activate
+python pandas-basics/01_modules_and_packages.py
+```
+
+| Topic | Lesson |
+| --- | --- |
+| Modules and packages | [01 Modules and packages](./pandas-basics/01_modules_and_packages.py) (uses our own module [shop_utils.py](./pandas-basics/shop_utils.py)) |
+| Introduction to Pandas | [02 Introduction to Pandas](./pandas-basics/02_introduction_to_pandas.py) - the same answer with plain Python and with Pandas |
+| Data structures in Pandas | [03 Series](./pandas-basics/03_series.py), [04 DataFrames](./pandas-basics/04_dataframes.py) |
+| Filtering a DataFrame | [05 Filtering](./pandas-basics/05_filtering.py) - cancelled orders, bulk orders, discounts, cities, stockouts |
+
+### Masala Shop Analytics Dataset
+
+The [analytics dataset](./pandas-basics/data/masala_business/README.md) contains a full year of fictional orders and separate logs for sales, returns, complaints, fulfillment, invoices, payments, revenue, and reconciliation. Use it to chart monthly orders, delivered sales, and gross profit or loss. Then join the logs to investigate discounts, return reasons, and drops in sales.
+
+Open the CSVs in `case01` to `case10` order to follow the business process, from the product catalog to payment reconciliation. Lessons 02, 04, and 05 use [case02_orders.csv](./pandas-basics/data/masala_business/case02_orders.csv). You can explore the data in Pandas or a spreadsheet without Ollama or an API key. To see it as charts and let an AI model look for findings, continue to [Business Insights](./business-insights/README.md).
 
 ## Security Setup (Do This Before Your First Commit)
 
